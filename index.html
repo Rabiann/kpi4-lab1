@@ -380,6 +380,7 @@ Typically underlined and styled differently to show it’s clickable.</p>
                     sort_age.innerText = "Age"
                     sort_weight.innerText = "Weight"
                     sortMemo.nameAsc = !sortMemo.nameAsc
+                    addListeners()
                 })
 
                 sort_age.addEventListener("click", _ => {
@@ -389,6 +390,7 @@ Typically underlined and styled differently to show it’s clickable.</p>
                     sort_age.innerText = (sortMemo.ageAsc) ? "Age ^" : "Age v"
                     sort_weight.innerText = "Weight"
                     sortMemo.ageAsc = !sortMemo.ageAsc
+                    addListeners()
                 })
 
                 sort_weight.addEventListener("click", _ => {
@@ -398,6 +400,7 @@ Typically underlined and styled differently to show it’s clickable.</p>
                     sort_age.innerText = "Age"
                     sort_weight.innerText = (sortMemo.weightAsc) ? "Weight ^" : "Weight v"
                     sortMemo.weightAsc = !sortMemo.weightAsc
+                    addListeners()
                 })
 
                 const renderData = () => {
