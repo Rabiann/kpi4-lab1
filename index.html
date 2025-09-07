@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 1</title>
+    <style>
+        .section {
+            display: flex;
+            width: 1000px;
+            gap: 20px;
+        }
+
+        .element {
+            width: 500px;
+            position: relative;
+        }
+
+        .flex {
+            display: flex;
+        }
+
+        .tab {
+            padding: 2px;
+            border: 1px solid black;
+            cursor: pointer;
+        }
+
+        .tab:hover {
+            background-color: grey;
+        }
+
+        .selected__tab {
+            background-color: grey;
+        }
+
+        .tab__body {
+            border: 1px solid black;
+            height: 280px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+        }
+
+        main {
+            border: 1px solid black;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .tooltip:hover .tooltip__dst {
+            display: block;
+        }
+
+        .tooltip {
+            display: flex;
+            justify-content: center;
+            width: 100px;
+        }
+
+        .tooltip__src {
+            padding: 5px;
+            text-decoration: underline;
+            cursor: pointer;
+            position: relative;
+            background-color: aquamarine;
+        }
+
+        .tooltip__dst {
+            top: 25px;
+            padding: 10px;
+            background-color: lightblue;
+            border: 1px solid black;
+            position: absolute;
+            display: none;
+        }
+
+        .seen {
+            display: inline;
+        }
+
+        #tooltip {
+            border: 1px solid black;
+            padding: 10px;
+            position: relative;
+            bottom: 10px;
+            z-index: 1000;
+            overflow: visible;
+        }
+
+        .dropdown {
+            cursor: pointer;
+            z-index: 10;
+            position: absolute;
+            top: 0px;
+            left: 150px;
+            background-color: white;
+        }
+
+        .dropdown__container {
+            padding: 3px;
+            border: 1px solid black;
+        }
+
+        .dropdown__option:hover {
+            background-color: aqua;
+        }
+
+        table, th, td {
+            border: 1px solid black;
+            border-collapse: collapse;
+            padding: 4px;
+        } 
+
+        th {
+            cursor: pointer;
+        }
+       
+        .hint {
+            color: gray;
+        }
+    
+    </style>
+</head>
+<body id="top">
+    <main>
+        <h1>UI for students</h1>
+    <h2>Radiobutton</h2>
+    <div class="section">
+        <div>
+            <fieldset class="element">
+                <legend>Select digit</legend>
+                <div>
+                    <input type="radio" id="one" name="digit" value="1" checked>
+                    <label for="one">1</label>
+                </div>
+                <div>
+                    <input type="radio" id="two" name="digit" value="2">
+                    <label for="two">2</label>
+                </div>
+                <div>
+                    <input type="radio" id="three" name="digit" value="3">
+                    <label for="two">3</label>
+                </div>
+            </fieldset> 
+        </div>
+        <div>
+            <p>A small circular option that users can select. Usually grouped together, allowing the user to pick only one option at a time (mutually exclusive choices).</p>
+        </div>
+    </div>
+    <h2>Checkbox</h2>
+    <div class="section">
+        <div class="element">
+            <label for="mycheckbox">Select if you like pizza.</label>
+            <input type="checkbox" id="pizza" name="pizza"><br>
+            <label for="mycheckbox">Select if you like sushi.</label>
+            <input type="checkbox" id="sushi" name="sushi">
+        </div>
+        <div>
+            <p>A small square box that can be either checked or unchecked. Users can select multiple options from a list independently.</p>
+        </div>
+    </div>
+    <h2>Text input</h2>
+    <div class="section">
+        <div class="element">
+            <label for="catname">What's your cat's name?</label>
+            <input type="text" id="catname" name="catname">
+        </div>
+        <div>
+            <p>A rectangular field where users can type text. Can be single-line (e.g., for names or email) or multi-line (textarea).</p>
+        </div>
+    </div>
+    <h2>Tabs</h2>
+    <div class="section">
+        <div class="element">
+            <div class="flex">
+                <div class="tab selected__tab" onclick="focusTab(event, 1)">Cat 1</div>
+                <div class="tab" onclick="focusTab(event, 2)">Cat 2</div>
+                <div class="tab" onclick="focusTab(event, 3)">Cat 3</div>
+            </div>
+            <div class="tab__body">
+                <img src="https://www.loc.gov/static/portals/free-to-use/public-domain/cats/16.jpg" alt="cat1">
+            </div>
+            <div class="tab__body hidden">
+                <img src="https://www.loc.gov/static/portals/free-to-use/public-domain/cats/1.jpg" alt="cat1">
+            </div>
+            <div class="tab__body hidden">
+                <img src="https://www.loc.gov/static/portals/free-to-use/public-domain/cats/5.jpg" alt="cat1">
+            </div>
+            <script>
+                
+                
+                function focusTab(e, num) {
+                    let tabsBodies = document.getElementsByClassName("tab__body")
+                    for (const tab of tabsBodies) {
+                        tab.classList.add("hidden")
+                    }
+                    tabsBodies[num-1].classList.remove("hidden")
+                    
+                    let tabs = document.getElementsByClassName("tab")
+                    for (const t of tabs) {
+                        t.classList.remove("selected__tab")
+                    }
+
+                    e.target.classList.add("selected__tab")
+                }
+                </script>
+        </div>
+        <div>
+            <p>A navigation element that organizes content into multiple sections. Users can switch between sections by clicking on the tab labels..</p>
+        </div>
+    </div>
+    <h2>Button</h2>
+    <div class="section">
+        <div class="element">
+            <button type= "button" onclick="pressBtn()">Press if you like your cat</button>
+            <script>
+                function pressBtn() {
+                    alert("(^'_|_'^)")
+                }
+                </script>
+        </div>
+        <div>
+            <p>A clickable element that triggers an action (e.g., submit a form, open a modal). Can contain text, icons, or both.</p>
+        </div>
+    </div>
+    <h2>Text label</h2>
+    <div class="section">
+        <div class="element">
+            <label for="someinput">I'm just label</label><br>
+            <input type="text" id="someinput" name="someinput" placeholder="Wanna enter sth? huh :b" disabled>
+        </div>
+        <div>
+            <p>Static text that describes or identifies another UI element. Often used next to inputs (e.g., “Username:”).</p>
+        </div>
+    </div>
+    <h2>Link</h2>
+    <div class="section">
+        <div class="element">
+            <a href="#top">To the top</a>
+        </div>
+        <div>
+            <p>A piece of text, button, or icon that redirects the user to another page or location when clicked.
+Typically underlined and styled differently to show it’s clickable.</p>
+        </div>
+    </div>
+    <h2>Tooltip</h2>
+    <div class="section">
+        <div class="element">
+            <div id="tooltip" class="hidden">
+                Use https://www.google.com
+            </div>
+            <div class="tooltip">
+                <div class="tooltip__src">Help me</div>
+                <div class="tooltip__dst">
+                    <p>Just google it!</p>
+                </div>
+            </div>
+        </div>
+        <div>
+            <p>A small pop-up message that appears when a user hovers over, focuses on, or clicks an element. Provides extra information or hints without cluttering the UI.</p>
+        </div>
+    </div>
+    <h2>Dropdown list</h2>
+    <div class="section">
+        <div class="element">
+            <p id="dropdown__selected">select option...</p>
+            <hr>
+            <div class="dropdown">
+                <div class="dropdown__header dropdown__container">Dropdown menu</div>
+                <div class="dropdown__body hidden">
+                    <div class="dropdown__option dropdown__container" id="opt_1">Option 1</div>
+                    <div class="dropdown__option dropdown__container" id="opt_2">Option 2</div>
+                </div>
+            </div>
+            <script>
+                const selected = document.getElementById("dropdown__selected")
+
+
+                document.addEventListener("click", _ => {
+                    for (const elem of document.getElementsByClassName("dropdown__body")) {
+                        elem.classList.add('hidden')
+                    }
+                })
+
+                for (const elem of document.getElementsByClassName("dropdown__header")) {
+                    elem.addEventListener("click", (e) => {
+                        e.stopPropagation()
+                        const elem_inner = elem.parentElement.children.item(1)
+                            if (elem_inner.classList.contains("hidden")) {
+                                elem_inner.classList.remove("hidden")
+                            } else {
+                                elem_inner.classList.add("hidden")
+                            }
+                        }
+                    )
+                }
+
+                for (const elem of document.getElementsByClassName("dropdown__option")) {
+                    elem.addEventListener("click", (e) => {
+                        selected.innerText = elem.innerText
+                    })
+                }
+            </script>
+        </div>
+        <div>
+            <p>A control that expands to reveal a list of options from which the user can select one (or multiple, depending on settings).</p>
+        </div>
+    </div>
+    <h2>Data grid</h2>
+    <div class="section">
+        <div class="element">
+            <table>
+                <thead>
+                    <tr>
+                        <th id="sort__name">Name</th>
+                        <th id="sort__age">Age</th>
+                        <th id="sort__weight">Weight (kg)</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody"></tbody>
+            </table>
+            <script>
+                const tbody = document.getElementById("tbody")
+                let sortMemo = {
+                    nameAsc: false,
+                    ageAsc: false,
+                    weightAsc: false,
+                }
+                let data = [
+                    {
+                        name: "Pushok",
+                        age: 1,
+                        weight: 8,
+                    },
+                    {
+                        name: "Vasya",
+                        age: 2,
+                        weight: 7,
+                    },
+                    {
+                        name: "Leopold",
+                        age: 4,
+                        weight: 5,
+                    }
+                ]
+
+                function sortBy(by) {
+                    data = data.sort((a, b) => {
+                        switch (by) {
+                           case "name":
+                                return ((sortMemo.nameAsc) ? -1 : 1) * a.name.localeCompare(b.name)
+                           case "age":
+                                return ((sortMemo.ageAsc) ? -1 : 1) * (a.age - b.age)
+                           case "weight":
+                                return ((sortMemo.weightAsc) ? -1 : 1) * (a.weight - b.weight)
+                        }
+                    })
+                }
+
+                
+
+                const sort_name = document.getElementById("sort__name")
+                const sort_age = document.getElementById("sort__age")
+                const sort_weight = document.getElementById("sort__weight")
+                
+                sort_name.addEventListener("click", _ => {
+                    sortBy("name")
+                    renderData()
+                    sort_name.innerText = (sortMemo.nameAsc) ? "Name ^" : "Name v"
+                    sort_age.innerText = "Age"
+                    sort_weight.innerText = "Weight"
+                    sortMemo.nameAsc = !sortMemo.nameAsc
+                })
+
+                sort_age.addEventListener("click", _ => {
+                    sortBy("age")
+                    renderData()
+                    sort_name.innerText = "Name"
+                    sort_age.innerText = (sortMemo.ageAsc) ? "Age ^" : "Age v"
+                    sort_weight.innerText = "Weight"
+                    sortMemo.ageAsc = !sortMemo.ageAsc
+                })
+
+                sort_weight.addEventListener("click", _ => {
+                    sortBy("weight")
+                    renderData()
+                    sort_name.innerText = "Name"
+                    sort_age.innerText = "Age"
+                    sort_weight.innerText = (sortMemo.weightAsc) ? "Weight ^" : "Weight v"
+                    sortMemo.weightAsc = !sortMemo.weightAsc
+                })
+
+                const renderData = () => {
+                    tbody.innerHTML = ""
+                    for (const [i, elem] of data.entries()) {
+                        tbody.innerHTML += `
+                            <tr>
+                                <td id="name_${i}">${elem.name}</td>
+                                <td id="age_${i}">${elem.age}</td>
+                                <td id="weight_${i}">${elem.weight}</td>
+                            </tr>
+                        `
+                    }
+                }
+                
+                function addListeners() {
+                    for (const elem of document.getElementsByTagName("td")) {
+                        elem.addEventListener("click", _ => {
+                            const new_ = prompt("enter new value:")
+                            const [n, i] = elem.id.split("_")
+                            data[i][n] = new_
+                            renderData()
+                            addListeners()
+                        })
+                    }
+                }
+
+                renderData()
+                addListeners()
+            </script>
+        </div>
+        <div>
+            <p>A table-like structure that displays data in rows and columns, often supporting sorting, filtering, and editing.</p>
+            <p class="hint">Sort by column clicking on column or change value double-clicking on it.</p>
+        </div>
+    </div>
+    </main>
+</body>
+</html>
